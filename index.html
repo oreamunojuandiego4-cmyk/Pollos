@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pollos El Pueblo & Schaggys</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#0f0300;color:#fff;font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+:root{--red:#e63000;--gold:#ffd700;--dark:#0f0300;--card:#1a0500}
+
+nav{position:fixed;top:0;width:100%;z-index:999;display:flex;align-items:center;justify-content:space-between;padding:12px 40px;background:rgba(15,3,0,0.98);border-bottom:2px solid var(--red)}
+.logo-nav{display:flex;align-items:center;gap:10px}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--gold);letter-spacing:2px;line-height:1.1}
+.brand2{font-size:.55rem;color:var(--red);letter-spacing:2px;font-family:'Rajdhani',sans-serif}
+nav ul{list-style:none;display:flex;gap:20px;align-items:center}
+nav ul a{color:#ffb080;text-decoration:none;font-weight:600;font-size:.9rem;transition:color .3s}
+nav ul a:hover{color:var(--gold)}
+.wa-btn-nav{background:#25d366;color:#fff!important;padding:9px 18px;border-radius:20px;font-weight:700!important;display:flex;align-items:center;gap:6px}
+.wa-btn-nav:hover{background:#1aad52!important}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden;background:linear-gradient(160deg,#2a0800,#1a0400,#0d0200)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(230,48,0,0.18) 0%,transparent 65%)}
+.hero-emoji{font-size:5rem;animation:float 3s ease-in-out infinite;position:relative;z-index:1;margin-bottom:12px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-14px) rotate(5deg)}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,7rem);color:var(--gold);line-height:1;letter-spacing:3px;position:relative;z-index:1;text-shadow:0 0 40px rgba(255,215,0,0.35);animation:fadeUp .6s ease both}
+.hero h1 span{color:var(--red);display:block;font-size:clamp(1.5rem,4vw,3rem)}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);color:#ffb080;margin:14px 0 28px;position:relative;z-index:1;animation:fadeUp .7s .1s ease both;max-width:600px}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;position:relative;z-index:1;animation:fadeUp .8s .2s ease both}
+.btn-red{background:linear-gradient(135deg,#e63000,#a02000);color:#fff;padding:14px 32px;border-radius:8px;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;text-decoration:none;letter-spacing:1px;box-shadow:0 0 24px rgba(230,48,0,0.5);transition:transform .2s,box-shadow .2s;border:none;cursor:pointer}
+.btn-red:hover{transform:translateY(-3px);box-shadow:0 0 40px rgba(230,48,0,0.8)}
+.btn-wa{background:linear-gradient(135deg,#25d366,#128c3e);color:#fff;padding:14px 32px;border-radius:8px;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;text-decoration:none;letter-spacing:1px;box-shadow:0 0 24px rgba(37,211,102,0.4);transition:transform .2s;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn-wa:hover{transform:translateY(-3px)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:36px;position:relative;z-index:1;animation:fadeUp .9s .3s ease both}
+.chip{background:rgba(230,48,0,0.12);border:1px solid rgba(230,48,0,0.3);color:#ffb080;border-radius:30px;padding:7px 16px;font-size:.82rem;font-weight:600}
+
+.info-strip{background:var(--red);display:flex;justify-content:center;gap:40px;flex-wrap:wrap;padding:16px 24px}
+.iitem{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+
+.menu-sec{padding:80px 20px;background:#0a0200}
+.sec-hdr{text-align:center;margin-bottom:44px}
+.sec-hdr h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--gold);letter-spacing:2px;margin-bottom:6px}
+.sec-hdr p{color:#6a2010;font-size:.95rem}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.tab{background:rgba(230,48,0,0.08);border:1px solid rgba(230,48,0,0.22);color:#a05030;border-radius:30px;padding:9px 20px;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .3s;font-family:'Rajdhani',sans-serif}
+.tab.on,.tab:hover{background:var(--red);color:#fff;border-color:var(--red);box-shadow:0 0 16px rgba(230,48,0,0.45)}
+
+.cat{display:none}
+.cat.show{display:block}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+.mcard{background:var(--card);border:1px solid rgba(230,48,0,0.14);border-radius:12px;padding:20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.mcard:hover{transform:translateY(-5px);border-color:rgba(230,48,0,0.5);box-shadow:0 8px 28px rgba(230,48,0,0.18)}
+.mc-ico{font-size:2rem;margin-bottom:8px}
+.mc-tag{display:inline-block;background:rgba(230,48,0,0.12);color:var(--red);font-size:.65rem;letter-spacing:2px;padding:2px 8px;border-radius:8px;margin-bottom:6px;text-transform:uppercase}
+.mc-name{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;color:var(--gold);letter-spacing:1px;margin-bottom:4px}
+.mc-desc{font-size:.8rem;color:#7a3015;line-height:1.5;margin-bottom:10px}
+.mc-price{font-family:'Bebas Neue',sans-serif;font-size:1.7rem;color:var(--red)}
+.mc-pbtn{display:block;width:100%;margin-top:10px;background:linear-gradient(135deg,#25d366,#128c3e);color:#fff;border:none;border-radius:7px;padding:11px;font-family:'Rajdhani',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:opacity .2s,transform .2s;letter-spacing:.5px}
+.mc-pbtn:hover{opacity:.85;transform:scale(1.02)}
+
+.float-cart{position:fixed;bottom:22px;right:22px;z-index:998;display:none;flex-direction:column;align-items:flex-end;gap:10px}
+.float-cart.show{display:flex}
+.cart-pill{background:linear-gradient(135deg,#e63000,#a02000);color:#fff;border:none;border-radius:50px;padding:14px 22px;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 24px rgba(230,48,0,0.6);display:flex;align-items:center;gap:10px;transition:transform .2s}
+.cart-pill:hover{transform:scale(1.05)}
+.cbadge{background:var(--gold);color:#0f0300;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:900}
+.clear-btn{background:rgba(0,0,0,0.7);color:#ff6040;border:1px solid rgba(230,48,0,0.3);border-radius:20px;padding:6px 14px;font-family:'Rajdhani',sans-serif;font-size:.8rem;cursor:pointer}
+
+.why-sec{padding:70px 20px;background:#0f0300}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.why-card{background:var(--card);border:1px solid rgba(230,48,0,0.12);border-radius:12px;padding:28px 20px;text-align:center}
+.why-ico{font-size:2.5rem;margin-bottom:12px}
+.why-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--gold);letter-spacing:1px;margin-bottom:6px}
+.why-txt{font-size:.85rem;color:#7a3015;line-height:1.5}
+
+.contact-sec{padding:80px 20px;background:#0a0200}
+.cwrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:860px;margin:0 auto}
+@media(max-width:680px){.cwrap{grid-template-columns:1fr}nav ul{display:none}}
+.cinfo h3{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--gold);letter-spacing:2px;margin-bottom:20px}
+.citem{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.cico{width:44px;height:44px;background:rgba(230,48,0,0.12);border:1px solid rgba(230,48,0,0.25);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.clbl{font-size:.68rem;color:#5a1a08;letter-spacing:1px;text-transform:uppercase}
+.cval{color:#ffb080;font-size:.98rem;font-weight:600}
+.cform{display:flex;flex-direction:column;gap:11px}
+.cform input,.cform textarea{background:#1a0500;border:1px solid rgba(230,48,0,0.2);border-radius:8px;color:#fff;font-family:'Rajdhani',sans-serif;font-size:.95rem;padding:12px 14px;outline:none;transition:border-color .3s}
+.cform input:focus,.cform textarea:focus{border-color:rgba(230,48,0,0.55)}
+.cform input::placeholder,.cform textarea::placeholder{color:#4a1808}
+.cform textarea{min-height:100px;resize:vertical}
+.send-btn{background:linear-gradient(135deg,#25d366,#128c3e);color:#fff;border:none;border-radius:8px;padding:13px 26px;font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1px;cursor:pointer;transition:opacity .2s,transform .2s}
+.send-btn:hover{opacity:.85;transform:translateY(-2px)}
+
+footer{background:#080100;border-top:2px solid var(--red);padding:32px 24px;text-align:center}
+.footer-top{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-bottom:24px}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;color:var(--gold);letter-spacing:2px;margin-bottom:12px;font-size:1rem}
+.footer-col p,.footer-col a{color:#5a2010;font-size:.85rem;display:block;margin-bottom:6px;text-decoration:none;transition:color .3s}
+.footer-col a:hover{color:#ffb080}
+.footer-wa{display:inline-flex;align-items:center;gap:8px;margin:16px auto 10px;background:#25d366;color:#fff;padding:12px 28px;border-radius:24px;text-decoration:none;font-weight:700;font-size:1rem;transition:background .2s}
+.footer-wa:hover{background:#1aad52}
+.footer-bottom{color:#3a1008;font-size:.8rem;margin-top:10px}
+.footer-bottom span{color:var(--gold)}
+
+.toast{position:fixed;top:80px;right:20px;background:#25d366;color:#fff;padding:12px 20px;border-radius:10px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:.95rem;z-index:9999;transform:translateX(200px);opacity:0;transition:all .4s}
+.toast.show{transform:translateX(0);opacity:1}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✅ Agregado al pedido</div>
+
+<nav>
+  <div class="logo-nav">
+    <span style="font-size:1.8rem">🍗</span>
+    <div>
+      <div class="brand">POLLOS EL PUEBLO</div>
+      <div class="brand2">& HAMBURGUESAS SCHAGGYS</div>
+    </div>
+  </div>
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/50672673240?text=Hola!%20Quiero%20hacer%20un%20pedido" target="_blank" class="wa-btn-nav">📲 Pedir ya</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="hero-emoji">🍗</div>
+  <h1>POLLOS EL PUEBLO<span>& Hamburguesas Schaggys</span></h1>
+  <p class="hero-sub">El sabor que te conquista · Pollo frito crujiente · Hamburguesas · Alitas · Combos Familiares</p>
+  <div class="hero-btns">
+    <a href="#menu" class="btn-red">🍽️ Ver Menú Completo</a>
+    <a href="https://wa.me/50672673240?text=Hola!%20Quiero%20hacer%20un%20pedido" target="_blank" class="btn-wa">📲 Pedir por WhatsApp</a>
+  </div>
+  <div class="chips">
+    <span class="chip">🍗 Pollo Frito</span>
+    <span class="chip">🍔 Hamburguesas</span>
+    <span class="chip">🔥 Alitas</span>
+    <span class="chip">🌮 Tacos & Burritos</span>
+    <span class="chip">🎉 Combos Familiares</span>
+    <span class="chip">🍟 Papas & Extras</span>
+  </div>
+</section>
+
+<div class="info-strip">
+  <div class="iitem">📞 7267-3240</div>
+  <div class="iitem">🚀 Servicio Express</div>
+  <div class="iitem">📍 Costa Rica</div>
+  <div class="iitem">🔥 Abierto todos los días</div>
+  <div class="iitem">💳 Pedidos por WhatsApp</div>
+</div>
+
+<section class="menu-sec" id="menu">
+  <div class="sec-hdr">
+    <h2>🍽️ MENÚ COMPLETO</h2>
+    <p>Precios en colones costarricenses ¢ · Tocá cualquier producto para pedirlo por WhatsApp</p>
+  </div>
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('pollo',this)">🍗 Pollo Frito</button>
+    <button class="tab" onclick="showTab('burgers',this)">🍔 Hamburguesas</button>
+    <button class="tab" onclick="showTab('alitas',this)">🔥 Alitas</button>
+    <button class="tab" onclick="showTab('extras',this)">🍟 Extras</button>
+    <button class="tab" onclick="showTab('combos',this)">🎉 Combos</button>
+    <button class="tab" onclick="showTab('familiares',this)">👨‍👩‍👧‍👦 Familiares</button>
+  </div>
+
+  <div class="cat show" id="cat-pollo">
+    <div class="mgrid">
+      <div class="mcard"><div class="mc-ico">🍗</div><div class="mc-tag">Pollo</div><div class="mc-name">Cuarto - Muslo</div><div class="mc-desc">Porción de muslo de pollo frito crujiente</div><div class="mc-price">¢1.650</div><button class="mc-pbtn" onclick="pedir('Cuarto - Muslo','1.650')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🍗</div><div class="mc-tag">Pollo</div><div class="mc-name">Pechuga - Ala</div><div class="mc-desc">Porción de pechuga con ala, pollo frito crujiente</div><div class="mc-price">¢1.850</div><button class="mc-pbtn" onclick="pedir('Pechuga - Ala','1.850')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🌮</div><div class="mc-tag">Antojo</div><div class="mc-name">Super Taco</div><div class="mc-desc">Taco grande con relleno especial de la casa</div><div class="mc-price">¢1.600</div><button class="mc-pbtn" onclick="pedir('Super Taco','1.600')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🍟</div><div class="mc-tag">Antojo</div><div class="mc-name">Doraditas</div><div class="mc-desc">Doraditas crujientes recién hechas</div><div class="mc-price">¢800</div><button class="mc-pbtn" onclick="pedir('Doraditas','800')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🌯</div><div class="mc-tag">Antojo</div><div class="mc-name">Burritos</div><div class="mc-desc">Burrito relleno con los mejores ingredientes</div><div class="mc-price">¢2.000</div><button class="mc-pbtn" onclick="pedir('Burritos','2.000')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🧅</div><div class="mc-tag">Antojo</div><div class="mc-name">Aros de Cebolla</div><div class="mc-desc">Aros de cebolla empanizados y fritos</div><div class="mc-price">¢2.000</div><button class="mc-pbtn" onclick="pedir('Aros de Cebolla','2.000')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🧀</div><div class="mc-tag">Antojo</div><div class="mc-name">Palitos de Queso</div><div class="mc-desc">Palitos de queso fundido empanizados</div><div class="mc-price">¢1.200</div><button class="mc-pbtn" onclick="pedir('Palitos de Queso','1.200')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🌭</div><div class="mc-tag">Antojo</div><div class="mc-name">Salchipapas</div><div class="mc-desc">Papas fritas con salchicha y salsas de la casa</div><div class="mc-price">¢1.500</div><button class="mc-pbtn" onclick="pedir('Salchipapas','1.500')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🥟</div><div class="mc-tag">Antojo</div><div class="mc-name">Ravioles</div><div class="mc-desc">Ravioles fritos con salsa especial</div><div class="mc-price">¢1.500</div><button class="mc-pbtn" onclick="pedir('Ravioles','1.500')">📲 Pedir por WhatsApp</button></div>
+    </div>
+  </div>
+
+  <div class="cat" id="cat-burgers">
+    <div class="mgrid">
+      <div class="mcard"><div class="mc-ico">🍔</div><div class="mc-tag">Hamburguesa</div><div class="mc-name">Hamburguesa Sencilla</div><div class="mc-desc">Pan · Torta pequeña · Queso</div><div class="mc-price">¢1.000</div><button class="mc-pbtn" onclick="pedir('Hamburguesa Sencilla','1.000')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🍔</div><div class="mc-tag">Hamburguesa</div><div class="mc-name">Hamburguesa Pollo</div><div class="mc-desc">Pan · Torta de Pollo · Jamón · Cebolla · Pepino · Queso · Salsas</div><div class="mc-price">¢2.000</div><button class="mc-pbtn" onclick="pedir('Hamburguesa Pollo','2.000')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🍔</div><div class="mc-tag">Hamburguesa</div><div class="mc-name">Hamburguesa ¼ Libra</div><div class="mc-desc">Pan · Torta ¼ Libra · Jamón · Cebolla · Pepino · Queso · Salsas</div><div class="mc-price">¢2.000</div><button class="mc-pbtn" onclick="pedir('Hamburguesa ¼ Libra','2.000')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🍔</div><div class="mc-tag">Hamburguesa</div><div class="mc-name">Hamburguesa ½ Libra</div><div class="mc-desc">Pan · 2 Tortas ¼ Libra · 2 Quesos · 2 Jamón · Cebolla · Pepino · Carne Mechada · Salsas</div><div class="mc-price">¢3.500</div><button class="mc-pbtn" onclick="pedir('Hamburguesa ½ Libra','3.500')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🥓</div><div class="mc-tag">Hamburguesa</div><div class="mc-name">Hamb. ¼ Libra Bacon</div><div class="mc-desc">Pan · Torta ¼ Libra · Tocino · Queso · Cebolla · Pepino · Salsas</div><div class="mc-price">¢2.500</div><button class="mc-pbtn" onclick="pedir('Hamburguesa ¼ Libra Bacon','2.500')">📲 Pedir por WhatsApp</button></div>
+    </div>
+  </div>
+
+  <div class="cat" id="cat-alitas">
+    <div class="mgrid">
+      <div class="mcard"><div class="mc-ico">🔥</div><div class="mc-tag">Alitas</div><div class="mc-name">6 Alitas</div><div class="mc-desc">Salsa a escoger: BBQ · Mostaza Miel · Buffalo</div><div class="mc-price">¢3.350</div><button class="mc-pbtn" onclick="pedir('6 Alitas','3.350')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🔥</div><div class="mc-tag">Alitas</div><div class="mc-name">12 Alitas</div><div class="mc-desc">Salsa a escoger: BBQ · Mostaza Miel · Buffalo</div><div class="mc-price">¢6.000</div><button class="mc-pbtn" onclick="pedir('12 Alitas','6.000')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🔥</div><div class="mc-tag">Alitas</div><div class="mc-name">24 Alitas</div><div class="mc-desc">Salsa a escoger: BBQ · Mostaza Miel · Buffalo</div><div class="mc-price">¢11.500</div><button class="mc-pbtn" onclick="pedir('24 Alitas','11.500')">📲 Pedir por WhatsApp</button></div>
+    </div>
+  </div>
+
+  <div class="cat" id="cat-extras">
+    <div class="mgrid">
+      <div class="mcard"><div class="mc-ico">🍟</div><div class="mc-tag">Extra</div><div class="mc-name">Papas Fritas</div><div class="mc-desc">Papas fritas crujientes al estilo de la casa</div><div class="mc-price">¢3.200</div><button class="mc-pbtn" onclick="pedir('Papas Fritas','3.200')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🥔</div><div class="mc-tag">Extra</div><div class="mc-name">Papa Nachos</div><div class="mc-desc">Papas estilo nachos con salsas especiales</div><div class="mc-price">¢2.500</div><button class="mc-pbtn" onclick="pedir('Papa Nachos','2.500')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🌽</div><div class="mc-tag">Extra</div><div class="mc-name">Nachos con Carne</div><div class="mc-desc">Nachos cargados con carne mechada y toppings</div><div class="mc-price">¢1.900</div><button class="mc-pbtn" onclick="pedir('Nachos con Carne','1.900')">📲 Pedir por WhatsApp</button></div>
+    </div>
+  </div>
+
+  <div class="cat" id="cat-combos">
+    <div class="mgrid">
+      <div class="mcard"><div class="mc-ico">🍗</div><div class="mc-tag">Combo</div><div class="mc-name">Combo Pechuga - Ala</div><div class="mc-desc">Pechuga + Ala · Papas Fritas · Refresco 500ml</div><div class="mc-price">¢3.200</div><button class="mc-pbtn" onclick="pedir('Combo Pechuga - Ala','3.200')">📲 Pedir por WhatsApp</button></div>
+      <div class="mcard"><div class="mc-ico">🍗</div><div class="mc-tag">Co
